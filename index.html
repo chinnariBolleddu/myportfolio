@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B. Chinnari | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f5f3ff;
+            color: #252047;
+        }
+
+        /* HEADER */
+
+        header {
+            background-color: #171538;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            color: #c4b5fd;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        nav a:hover,
+        nav a.active-link {
+            color: #c4b5fd;
+        }
+
+        /* PAGE SWITCHING */
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 65px 8%;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* HOME */
+
+        #home {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        #home.active {
+            display: flex;
+        }
+
+        .home-content {
+            max-width: 600px;
+        }
+
+        .home-content h1 {
+            font-size: 42px;
+            color: #34236b;
+            margin: 15px 0;
+        }
+
+        .home-content h3 {
+            color: #6d28d9;
+            margin-bottom: 20px;
+        }
+
+        .home-content p {
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .profile-img {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            border: 7px solid #c4b5fd;
+            object-fit: cover;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #5b21b6;
+            color: white;
+            padding: 12px 25px;
+            margin-top: 25px;
+            margin-right: 10px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #171538;
+        }
+
+        /* OTHER SECTIONS */
+
+        .section-title {
+            color: #45218a;
+            font-size: 32px;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #a78bfa;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        .content-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(40, 20, 90, 0.08);
+            max-width: 850px;
+            line-height: 1.9;
+        }
+
+        .content-box h3 {
+            color: #5b21b6;
+            margin-bottom: 10px;
+        }
+
+        .content-box p {
+            margin-bottom: 12px;
+        }
+
+        .content-box ul {
+            padding-left: 22px;
+        }
+
+        .content-box li {
+            margin: 8px 0;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 3px 12px rgba(40, 20, 90, 0.08);
+            max-width: 850px;
+        }
+
+        .card h3 {
+            color: #5b21b6;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+
+/* TECHNICAL SKILLS CARDS */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.skill-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(40, 20, 90, 0.08);
+    border-bottom: 4px solid #7c3aed;
+    transition: 0.3s;
+}
+
+.skill-card h3 {
+    color: #5b21b6;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: #514b69;
+    line-height: 1.7;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px rgba(40, 20, 90, 0.15);
+}
+
+@media (max-width: 750px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+        footer {
+            background-color: #171538;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 750px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            #home.active {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .home-content h1 {
+                font-size: 32px;
+            }
+
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .page {
+                padding: 40px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h2>MY PORTFOLIO</h2>
+
+        <nav>
+            <a href="#home" data-page="home" class="active-link">Home</a>
+            <a href="#about" data-page="about">About</a>
+            <a href="#education" data-page="education">Education</a>
+            <a href="#skills" data-page="skills">Skills</a>
+            <a href="#projects" data-page="projects">Projects</a>
+            <a href="#certifications" data-page="certifications">Certifications</a>
+            <a href="#contact" data-page="contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HOME PAGE -->
+
+        <section id="home" class="page active">
+
+            <div class="home-content">
+                <h3>WELCOME TO MY PORTFOLIO</h3>
+
+                <h1>Hi, I'm B. Chinnari</h1>
+
+                <h3>Aspiring IT Professional | Web Developer</h3>
+
+                <p>
+                    I am interested in web development and programming.
+                    I have knowledge of HTML, CSS, Python, SQL, and MySQL.
+                    I enjoy learning new technologies and creating useful
+                    projects. I am looking for a good opportunity to improve
+                    my skills, gain experience, and build my career in the IT field.
+                </p>
+
+                <a href="#about" data-page="about" class="btn">
+                    More About Me
+                </a>
+                <a href="resume.pdf" download class="btn">
+                     Download Resume
+                     </a>
+                
+            </div>
+
+            <img src="images/profile.jpg"
+                 alt="My Profile Photo"
+                 class="profile-img">
+
+        </section>
+
+        <!-- ABOUT PAGE -->
+
+        <section id="about" class="page">
+
+            <h1 class="section-title">About Me</h1>
+
+            <div class="content-box">
+                <p>
+                    I am a hardworking and dedicated person with an interest
+                    in technology and programming. I have knowledge of HTML,
+                    CSS, Python, SQL, and MySQL.
+                </p>
+
+                <p>
+                    I enjoy learning new things, developing my technical
+                    skills, and working on different projects. I am always
+                    ready to learn new technologies and take on new challenges.
+                </p>
+
+                <p>
+                    My goal is to build a successful career in the IT industry
+                    and contribute my knowledge to an organization.
+                </p>
+
+                <h3>Career Objective</h3>
+
+                <p>
+                    To pursue an entry-level opportunity in the IT industry
+                    where I can apply my knowledge of programming and web
+                    development, improve my technical skills, and contribute
+                    to organizational growth.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- EDUCATION PAGE -->
+
+        <section id="education" class="page">
+
+            <h1 class="section-title">Education</h1>
+
+            <div class="card">
+                <h3>Bachelor of Science - Computer Science</h3>
+                <p>College: Maris Stella College</p>
+                <p>Status: Final Year</p>
+                <p>Expected Completion: 2027</p>
+            </div>
+
+        </section>
+
+        <!-- SKILLS PAGE -->
+
+        <section id="skills" class="page">
+
+            <h1 class="section-title">My Skills</h1>
+
+            <div class="content-box">
+                <h3>Technical Skills</h3>
+                <div class="skills-container">
+
+        <div class="skill-card">
+            <h3>HTML</h3>
+            <p>Creating and structuring web pages using HTML..</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>CSS</h3>
+            <p>Styling web pages with colors, fonts, and layouts.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Python Programming</h3>
+            <p>Writing programs using basic Python concepts.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>SQL</h3>
+            <p>Managing and retrieving data using SQL queries.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>MySQL</h3>
+            <p>Creating databases and managing tables.
+
+        <div class="skill-card">
+            <h3>Web Development</h3>
+            <p>Developing simple and user-friendly websites.</p>
+        </div>
+
+    </div>
+
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>Python</li>
+                    <li>SQL</li>
+                    <li>MySQL</li>
+                </ul>
+
+                <h3>Other Skills</h3>
+
+                <ul>
+                    <li>Problem Solving</li>
+                    <li>Communication</li>
+                    <li>Quick Learning</li>
+                    <li>Teamwork</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- PROJECTS PAGE -->
+
+        <section id="projects" class="page">
+
+            <h1 class="section-title">My Projects</h1>
+
+            <div class="card">
+                <h3>1. Student Management System</h3>
+                <p>
+                    A project developed to manage student information
+                    using programming and database concepts.
+                </p>
+                <p><b>Technologies:</b> Python, MySQL</p>
+            </div>
+
+            <div class="card">
+                <h3>2. Portfolio Website</h3>
+                <p>
+                    A personal website created to present my profile,
+                    skills, education, and projects.
+                </p>
+                <p><b>Technologies:</b> HTML, CSS, JavaScript</p>
+            </div>
+
+            <div class="card">
+                <h3>3. Calculator</h3>
+                <p>
+                    A simple calculator website designed to perform
+                    basic mathematical operations.
+                </p>
+                <p><b>Technologies:</b> HTML, CSS, JavaScript</p>
+            </div>
+
+        </section>
+
+        <!-- CERTIFICATIONS PAGE -->
+
+        <section id="certifications" class="page">
+
+            <h1 class="section-title">Certifications</h1>
+
+            <div class="content-box">
+                <h3>My Certifications</h3>
+
+                <p>
+                    I have completed certifications to improve my
+                    technical knowledge and skills.
+                </p>
+
+                <p>
+                    Certification details will be updated here.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- CONTACT PAGE -->
+
+        <section id="contact" class="page">
+
+            <h1 class="section-title">Contact Me</h1>
+
+            <div class="content-box">
+
+                <h3>Let's Connect</h3>
+
+                <p>
+                    I am interested in entry-level opportunities
+                    in the IT industry.
+                </p>
+
+                <p>
+                    <b>Name:</b> B. Chinnari
+                </p>
+
+                <p>
+                    <b>Email:</b>
+                    <a href="mailto:bolledduchinnari564@gmail.com">
+                        bolledduchinnari564@gmail.com
+                    </a>
+                </p>
+
+                <p>
+                    <b>Career Interest:</b> IT and Web Development
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 B. Chinnari | My Portfolio</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const navigationLinks = document.querySelectorAll("[data-page]");
+        const pages = document.querySelectorAll(".page");
+
+        navigationLinks.forEach(function(link) {
+
+            link.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                const pageId = this.getAttribute("data-page");
+
+                pages.forEach(function(page) {
+                    page.classList.remove("active");
+                });
+
+                document.getElementById(pageId).classList.add("active");
+
+                document.querySelectorAll("nav a").forEach(function(navLink) {
+                    navLink.classList.remove("active-link");
+                });
+
+                document.querySelectorAll('nav a[data-page="' + pageId + '"]')
+                    .forEach(function(navLink) {
+                        navLink.classList.add("active-link");
+                    });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
